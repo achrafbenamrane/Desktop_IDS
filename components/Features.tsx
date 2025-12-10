@@ -1,3 +1,7 @@
+'use client';
+
+import { motion } from 'framer-motion';
+
 const features = [
   {
     title: 'Real-time Monitoring',
@@ -57,37 +61,89 @@ const features = [
 ];
 
 export default function Features() {
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0 }
+  };
+
   return (
     <section id="features" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+      {/* Background effects */}
+      <div className="absolute inset-0 grid-pattern opacity-20" />
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="text-gradient">Powerful Features</span>
+            <span className="text-cyber">Powerful Security Features</span>
           </h2>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            Enterprise-grade security tools designed to protect your desktop environment
+          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+            Military-grade defense tools designed to protect your desktop environment
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <motion.div 
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+        >
           {features.map((feature, index) => (
-            <div
+            <motion.div
               key={feature.title}
-              className="glass-effect p-8 rounded-2xl hover:bg-white/10 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/20 group"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              variants={item}
+              whileHover={{ 
+                scale: 1.05,
+                boxShadow: '0 0 30px rgba(0, 240, 255, 0.3)'
+              }}
+              className="cyber-border p-8 rounded-2xl bg-gradient-to-br from-slate-900/50 to-slate-800/50 backdrop-blur-sm group cursor-pointer relative overflow-hidden"
             >
-              <div className="text-purple-400 mb-4 group-hover:text-pink-400 transition-colors duration-300">
-                {feature.icon}
+              {/* Hover scan effect */}
+              <motion.div
+                className="absolute inset-0 bg-gradient-to-b from-cyan-500/20 to-transparent"
+                initial={{ y: '-100%' }}
+                whileHover={{ y: '100%' }}
+                transition={{ duration: 0.6 }}
+              />
+              
+              <div className="relative z-10">
+                <motion.div 
+                  className="text-cyan-400 mb-4"
+                  whileHover={{ rotate: 360 }}
+                  transition={{ duration: 0.6 }}
+                >
+                  {feature.icon}
+                </motion.div>
+                <h3 className="text-xl font-bold mb-3 text-cyan-300">
+                  {feature.title}
+                </h3>
+                <p className="text-gray-400">
+                  {feature.description}
+                </p>
               </div>
-              <h3 className="text-xl font-bold mb-3 text-white group-hover:text-gradient transition-all duration-300">
-                {feature.title}
-              </h3>
-              <p className="text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
-                {feature.description}
-              </p>
-            </div>
+
+              {/* Corner accents */}
+              <div className="absolute top-0 right-0 w-20 h-20 border-t-2 border-r-2 border-cyan-500/30 rounded-tr-2xl" />
+              <div className="absolute bottom-0 left-0 w-20 h-20 border-b-2 border-l-2 border-cyan-500/30 rounded-bl-2xl" />
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

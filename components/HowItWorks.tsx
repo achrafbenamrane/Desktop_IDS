@@ -1,3 +1,7 @@
+'use client';
+
+import { motion } from 'framer-motion';
+
 const steps = [
   {
     number: '01',
@@ -34,48 +38,93 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+    <section className="py-24 relative overflow-hidden">
+      {/* Background effects */}
+      <div className="absolute inset-0 grid-pattern opacity-10" />
+      <motion.div
+        className="absolute top-1/2 left-1/2 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"
+        animate={{
+          scale: [1, 1.2, 1],
+          opacity: [0.1, 0.2, 0.1],
+        }}
+        transition={{
+          duration: 5,
+          repeat: Infinity,
+        }}
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="text-gradient">How It Works</span>
+            <span className="text-cyber">How It Works</span>
           </h2>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            Get started in minutes with our simple three-step process
+          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+            Get started in minutes with our simple three-step deployment
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
           {/* Connection lines for desktop */}
-          <div className="hidden md:block absolute top-20 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-purple-500/50 to-transparent" style={{ top: '5rem' }} />
+          <div className="hidden md:block absolute top-20 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent" style={{ top: '5rem' }} />
           
           {steps.map((step, index) => (
-            <div
+            <motion.div
               key={step.number}
               className="relative"
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.2 }}
             >
-              <div className="glass-effect p-8 rounded-2xl hover:bg-white/10 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/20 group text-center">
+              <motion.div 
+                className="cyber-border p-8 rounded-2xl bg-gradient-to-br from-slate-900/50 to-slate-800/50 backdrop-blur-sm text-center group cursor-pointer relative overflow-hidden"
+                whileHover={{ 
+                  scale: 1.05,
+                  boxShadow: '0 0 30px rgba(0, 240, 255, 0.3)'
+                }}
+              >
                 {/* Step number circle */}
                 <div className="relative inline-block mb-6">
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center text-2xl font-bold relative z-10">
+                  <motion.div 
+                    className="w-20 h-20 rounded-full bg-gradient-to-br from-cyan-600 to-blue-600 flex items-center justify-center text-2xl font-bold relative z-10"
+                    whileHover={{ rotate: 360 }}
+                    transition={{ duration: 0.6 }}
+                  >
                     {step.number}
-                  </div>
-                  <div className="absolute inset-0 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 blur-lg opacity-50 group-hover:opacity-75 transition-opacity" />
+                  </motion.div>
+                  <motion.div 
+                    className="absolute inset-0 rounded-full bg-cyan-400 blur-lg opacity-50"
+                    animate={{ scale: [1, 1.2, 1] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  />
                 </div>
                 
                 {/* Icon */}
-                <div className="text-purple-400 mb-4 flex justify-center group-hover:text-pink-400 transition-colors duration-300">
+                <motion.div 
+                  className="text-cyan-400 mb-4 flex justify-center"
+                  whileHover={{ y: -5 }}
+                >
                   {step.icon}
-                </div>
+                </motion.div>
                 
-                <h3 className="text-2xl font-bold mb-3 text-white">
+                <h3 className="text-2xl font-bold mb-3 text-cyan-300">
                   {step.title}
                 </h3>
-                <p className="text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
+                <p className="text-gray-400">
                   {step.description}
                 </p>
-              </div>
-            </div>
+
+                {/* Corner accents */}
+                <div className="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-cyan-500/30 rounded-tl-2xl" />
+                <div className="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-cyan-500/30 rounded-br-2xl" />
+              </motion.div>
+            </motion.div>
           ))}
         </div>
       </div>
